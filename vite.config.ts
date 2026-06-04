@@ -78,17 +78,53 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    target: 'es2020',
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: false,
+        drop_debugger: true,
+      },
+    },
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom'],
-          'vendor-antd': ['antd', '@ant-design/icons'],
-          'vendor-chart': ['recharts'],
-          'vendor-i18n': ['react-i18next', 'i18next'],
-          'vendor-utils': ['axios', 'dayjs'],
+        manualChunks(id: string) {
+          // React 核心 - 最稳定，单独缓存
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
+            return 'vendor-react';
+          }
+          // Ant Design Icons - 独立分包，体积大且更新频率不同
+          if (id.includes('node_modules/@ant-design/icons')) {
+            return 'vendor-antd-icons';
+          }
+          // Ant Design 核心组件
+          if (id.includes('node_modules/antd') && !id.includes('node_modules/@ant-design')) {
+            return 'vendor-antd';
+          }
+          // Ant Design 子包 (css-in-js, locale 等)
+          if (id.includes('node_modules/@ant-design') && !id.includes('node_modules/@ant-design/icons')) {
+            return 'vendor-antd-utils';
+          }
+          // 图表库
+          if (id.includes('node_modules/recharts') || id.includes('node_modules/d3-')) {
+            return 'vendor-chart';
+          }
+          // 国际化
+          if (id.includes('node_modules/react-i18next') || id.includes('node_modules/i18next')) {
+            return 'vendor-i18n';
+          }
+          // 工具库
+          if (id.includes('node_modules/axios') || id.includes('node_modules/dayjs')) {
+            return 'vendor-utils';
+          }
+          // React Router
+          if (id.includes('node_modules/react-router') || id.includes('node_modules/@remix-run')) {
+            return 'vendor-router';
+          }
         },
       },
     },
+    chunkSizeWarningLimit: 600,
   },
   resolve: {
     alias: {
