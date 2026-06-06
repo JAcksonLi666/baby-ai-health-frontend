@@ -158,6 +158,34 @@
   font-size: 14px;
 }
 
+/* ==================== Theme Toggle ==================== */
+.theme-toggle-btn {
+  color: white !important;
+  font-size: 18px;
+  padding: 4px 8px;
+}
+
+.theme-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ==================== Dark Mode Overrides ==================== */
+[data-theme="dark"] .app-layout {
+  background-color: var(--color-bg-secondary);
+}
+
+[data-theme="dark"] .app-footer {
+  background: var(--color-bg-primary);
+}
+
+[data-theme="dark"] .app-footer p {
+  color: var(--color-text-secondary);
+}
+
+[data-theme="dark"] .app-content {
+  background-color: var(--color-bg-secondary);
+}
+
 /* 平板端适配 */
 @media (max-width: 1024px) {
   .desktop-nav {

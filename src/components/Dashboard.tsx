@@ -7,7 +7,6 @@ import {
   Tag,
   List,
   Button,
-  Spin,
   message,
   Typography,
 } from 'antd';
@@ -21,6 +20,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { dashboardService } from '../services';
 import { REASON_MAP } from '../constants/cryConstants';
+import { DashboardSkeleton } from './LoadingSkeleton';
 import './Dashboard.css';
 
 const { Title, Text } = Typography;
@@ -106,11 +106,7 @@ const Dashboard = () => {
   };
 
   if (loading) {
-    return (
-      <div className="dashboard-loading">
-        <Spin size="large" />
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   if (!summary) {
